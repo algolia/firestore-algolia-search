@@ -19,6 +19,12 @@ The CLI asks for a kit instance ID and prompts for the
 firebase deploy --only functions:<kit-instance-id> --project <project-id>
 ```
 
+> [!NOTE]
+> The CLI also asks for `FUNCTION_DEFAULT_REGION`. This prompt comes from the
+> generated kit template and has no default. The functions in this kit use the
+> `LOCATION` parameter instead, so enter the same region you use for `LOCATION`
+> (for example `us-central1`).
+
 The IAM roles `roles/datastore.user`, `roles/eventarc.eventReceiver`,
 `roles/run.invoker` and `roles/cloudtasks.enqueuer` are declared in code and
 granted at deploy time. A full indexing run is triggered automatically after the first deploy and

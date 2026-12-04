@@ -281,9 +281,9 @@ final publish step requires the registered publisher project.
 
 ### Tests run on `firebase-admin` 13 instead of 14
 
-The package supports `firebase-admin` `^14.2.0`, but the test suite runs on `firebase-admin` `^13` (dev dependency).
-`firebase-functions-test` (3.5.0) still calls `admin.firestore()` in `makeDocumentSnapshot`, which was removed in
-`firebase-admin` 14, so the tests fail with `TypeError: (0 , firebase_admin_1.firestore) is not a function` on 14.
+The package supports `firebase-admin` `^14.2.0`, but the dev dependency used by the test suite is
+`firebase-admin` `^13.0.0`. `firebase-functions-test` (3.5.0) does not list `firebase-admin` 14 in its peer
+dependencies, so `npm install` fails with `ERESOLVE` if the dev dependency is bumped.
 
 See [firebase-functions-test#347](https://github.com/firebase/firebase-functions-test/issues/347).
 Move the dev dependency to `firebase-admin` 14 once that is fixed.
