@@ -1,8 +1,7 @@
 # @algolia/firestore-search
 
-Index a Cloud Firestore collection into [Algolia](https://algolia.com) using
-2nd Gen Cloud Functions. This is the Function Kit version of the
-`firestore-algolia-search` Firebase Extension.
+Index a Cloud Firestore collection into [Algolia](https://algolia.com) using 2nd Gen Cloud Functions.
+This is the Function Kit version of the `firestore-algolia-search` Firebase Extension.
 
 ## Installation
 
@@ -12,7 +11,7 @@ Requires `firebase-tools` 15.32.0 or later.
 firebase functions:kits:install --package @algolia/firestore-search --project <project-id>
 ```
 
-The CLI asks for a kit instance ID and prompts for the
+The CLI asks for a kit instance ID ("What would you like to name this instance?") and prompts for the
 [configuration](#configuration) values. Then deploy the kit:
 
 ```bash

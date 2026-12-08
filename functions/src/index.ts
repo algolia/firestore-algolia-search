@@ -1,4 +1,3 @@
-/* eslint-disable import/no-unresolved */
 /*
  * Copyright 2021 Algolia
  *
@@ -211,11 +210,11 @@ export const executeFullIndexOperation = onTaskDispatched(
 
     const collection = collectionPath.value();
     logs.info('collectionPath', collection);
-    const docId = (data ?? {})['docId'] ?? null;
-    const pastSuccessCount = ((data ?? {})['successCount'] as number) ?? 0;
-    const pastErrorCount = ((data ?? {})['errorCount'] as number) ?? 0;
+    const docId = data['docId'] ?? null;
+    const pastSuccessCount = (data['successCount'] as number) ?? 0;
+    const pastErrorCount = (data['errorCount'] as number) ?? 0;
     // We also track the start time of the first invocation, so that we can report the full length at the end.
-    const startTime = ((data ?? {})['startTime'] as number) ?? Date.now();
+    const startTime = (data['startTime'] as number) ?? Date.now();
     let query: Query;
 
     const isCollectionGroup = isCollectionGroupPath(collection);

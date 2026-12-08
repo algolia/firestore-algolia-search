@@ -33,7 +33,7 @@ npm install
 ### Firebase Emulator
 Install the Firestore Emulator to do local development.  This is useful for quick development without the need for a Cloud Firestore instance.
 ```
-firebase init emulators
+firebase init emulators # select Firestore and Functions emulators
 ```
 More information on [installing FireBase emulators](https://firebase.google.com/docs/emulator-suite/install_and_configure)
 
@@ -56,6 +56,12 @@ The package runs as regular 2nd Gen Functions code, so you don't need to install
    This is equivalent to `firebase emulators:start --import=data`.
 4. Open the Emulator UI (default http://127.0.0.1:4000/firestore) and add, update, or
    delete a document in the collection you configured (e.g. `movies`).
+   To trigger a full reindex:
+    ```
+    curl -X POST http://127.0.0.1:5001/<project-id>/<region>/executeFullIndexOperation \
+      -H "Content-Type: application/json" \
+      -d '{"data": {}}'
+    ```
 5. Watch the Functions logs. A successful create looks like:
    ```
    Creating new Algolia index for document <docId>
