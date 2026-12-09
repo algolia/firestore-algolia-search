@@ -9,10 +9,6 @@
       "type": "json"
     },
     {
-      "filename": "extension.yaml",
-      "updater": "standard-version-extension.js"
-    },
-    {
       "filename": "functions/package.json",
       "type": "json"
     },
