@@ -8,6 +8,10 @@
 
 You can then [configure your relevance](https://www.algolia.com/doc/guides/managing-results/refine-results/sorting/in-depth/relevant-sort) using the [Algolia dashboard](https://www.algolia.com/dashboard) or [API clients](https://www.algolia.com/doc/libraries/sdk). From there, you can use Algolia's [front-end libraries](https://www.algolia.com/doc/ui-libraries) to incorporate search components into your Firebase app's UI.
 
+> [!NOTE]
+> This repo still contains code of the legacy Firebase Extension [`firestore-algolia-search`](https://extensions.dev/extensions/algolia/firestore-algolia-search) which is now deprecated.
+> Migrate to the [@algolia/firestore-search](https://www.npmjs.com/package/@algolia/firestore-search) kit by following the [migration guide](https://firebase.google.com/docs/extensions/users/migrate).
+
 ---
 
 We welcome [bug reports and feature requests](https://github.com/algolia/firestore-algolia-search/issues/new) as well as pull requests in this GitHub repository.
@@ -20,8 +24,6 @@ Requires `firebase-tools` 15.32.0 or later.
 firebase functions:kits:install --package @algolia/firestore-search --project <your-project-id>
 firebase deploy --only functions:<kit-instance-id> --project <your-project-id>
 ```
-
-> Learn more about migrating from Extensions to function kits in the [migration guide](https://firebase.google.com/docs/extensions/users/migrate)
 
 ---
 
