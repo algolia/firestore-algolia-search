@@ -63,7 +63,12 @@ describe('extension', () => {
         payload
       );
 
-      expect(mockedPartialUpdateObject).toBeCalledWith(payload, { createIfNotExists: true });
+      expect(mockedPartialUpdateObject).toBeCalledWith({
+        indexName: defaultEnvironment.ALGOLIA_INDEX_NAME,
+        objectID: payload.objectID,
+        attributesToUpdate: payload,
+        createIfNotExists: true,
+      });
     });
   });
 });

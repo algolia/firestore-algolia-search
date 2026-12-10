@@ -6,17 +6,6 @@ export const mockedPartialUpdateObject = jest.fn();
 export const mockedSaveObjects = jest.fn();
 export const mockedSaveObject = jest.fn();
 export const mockedDeleteObject = jest.fn();
-export const mockedInitIndex = jest.fn((): {
-  deleteObject: jest.Mock<any, any>;
-  saveObject: jest.Mock<any, any>;
-  saveObjects: jest.Mock<any, any>;
-  partialUpdateObject: jest.Mock<any, any>;
-} => ({
-  saveObject: mockedSaveObject,
-  saveObjects: mockedSaveObjects,
-  deleteObject: mockedDeleteObject,
-  partialUpdateObject: mockedPartialUpdateObject
-}));
 
 export const mockIndexer = () => {
   let functionsTest = functionsTestInit();
@@ -25,11 +14,13 @@ export const mockIndexer = () => {
 
 export const mockSearchModule = () => {
   jest.mock('algoliasearch');
-  const mockedAlgoliaSearch: jest.MockedFunction<any> = jest.mocked(require('algoliasearch'), true);
+  const mockedAlgoliaSearch: jest.MockedFunction<any> = jest.mocked(require('algoliasearch').algoliasearch, true);
   mockedAlgoliaSearch.mockReturnValue({
     addAlgoliaAgent: mockedAddAlgoliaAgent,
-    // @ts-ignore
-    initIndex: mockedInitIndex
+    saveObject: mockedSaveObject,
+    saveObjects: mockedSaveObjects,
+    deleteObject: mockedDeleteObject,
+    partialUpdateObject: mockedPartialUpdateObject,
   });
   return mockedAlgoliaSearch;
 };

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import algoliaSearch, { SearchIndex } from 'algoliasearch';
+import { algoliasearch, Algoliasearch } from 'algoliasearch';
 import { onDocumentWritten } from 'firebase-functions/firestore';
 import { onTaskDispatched } from 'firebase-functions/tasks';
 import { requiresRole } from 'firebase-functions';
@@ -49,15 +49,14 @@ requiresRole('roles/cloudtasks.enqueuer');     // needed when full indexing enqu
 
 // Algolia client and Firebase Admin are created lazily: parameter values are
 // not available at module load time.
-let algoliaIndex: SearchIndex | undefined;
-export const getIndex = (): SearchIndex => {
-  if (!algoliaIndex) {
+let algoliaClient: Algoliasearch | undefined;
+export const getClient = (): Algoliasearch => {
+  if (!algoliaClient) {
     logs.init();
-    const client = algoliaSearch(algoliaAppId.value(), algoliaApiKey.value());
-    client.addAlgoliaAgent('firestore_integration', version);
-    algoliaIndex = client.initIndex(algoliaIndexName.value());
+    algoliaClient = algoliasearch(algoliaAppId.value(), algoliaApiKey.value());
+    algoliaClient.addAlgoliaAgent('firestore_integration', version);
   }
-  return algoliaIndex;
+  return algoliaClient;
 };
 
 const getDb = () => {
@@ -78,7 +77,7 @@ const handleCreateDocument = async (
       const data = await extract(updatedSnapshot, timestamp);
       logs.createIndex(updatedSnapshot.id, data);
       logs.info('force sync data: execute saveObject');
-      await getIndex().saveObject(data);
+      await getClient().saveObject({ indexName: algoliaIndexName.value(), body: data });
     } else {
       const data = await extract(snapshot, timestamp, true);
 
@@ -87,7 +86,12 @@ const handleCreateDocument = async (
       });
 
       logs.createIndex(snapshot.id, data);
-      await getIndex().partialUpdateObject(data, { createIfNotExists: true });
+      await getClient().partialUpdateObject({
+        indexName: algoliaIndexName.value(),
+        objectID: data.objectID,
+        attributesToUpdate: data,
+        createIfNotExists: true,
+      });
     }
   } catch (e) {
     logs.error(e);
@@ -106,7 +110,7 @@ const handleUpdateDocument = async (
       const data = await extract(updatedSnapshot, timestamp);
       logs.updateIndex(updatedSnapshot.id, data);
       logs.info('force sync data: execute saveObject');
-      await getIndex().saveObject(data);
+      await getClient().saveObject({ indexName: algoliaIndexName.value(), body: data });
     } else {
       if (areFieldsUpdated(before, after)) {
         logs.debug('Detected a change, execute indexing');
@@ -120,7 +124,12 @@ const handleUpdateDocument = async (
           const data = await extract(after, timestamp, true);
           logs.updateIndex(after.id, data);
           logs.debug('execute partialUpdateObject');
-          await getIndex().partialUpdateObject(data, { createIfNotExists: true });
+          await getClient().partialUpdateObject({
+            indexName: algoliaIndexName.value(),
+            objectID: data.objectID,
+            attributesToUpdate: data,
+            createIfNotExists: true,
+          });
         }
         // if an attribute was removed, then use save object of the record.
         else {
@@ -131,7 +140,7 @@ const handleUpdateDocument = async (
 
           logs.updateIndex(after.id, data);
           logs.debug('execute saveObject');
-          await getIndex().saveObject(data);
+          await getClient().saveObject({ indexName: algoliaIndexName.value(), body: data });
         }
       }
     }
@@ -145,7 +154,7 @@ const handleDeleteDocument = async (
 ) => {
   try {
     logs.deleteIndex(getObjectID(deleted));
-    await getIndex().deleteObject(getObjectID(deleted));
+    await getClient().deleteObject({ indexName: algoliaIndexName.value(), objectID: getObjectID(deleted) });
   } catch (e) {
     logs.error(e);
   }
@@ -251,11 +260,12 @@ export const executeFullIndexOperation = onTaskDispatched(
       .map(v => v.value);
 
     logs.info('records.length', records.length);
-    const responses = await getIndex().saveObjects(records, {
-      autoGenerateObjectIDIfNotExist: true,
+    const responses = await getClient().saveObjects({
+      indexName: algoliaIndexName.value(),
+      objects: records
     });
-    logs.debug('responses.objectIDs', responses.objectIDs);
-    logs.info('responses.taskIDs', responses.taskIDs);
+    logs.debug('responses.objectIDs', responses.flatMap((r) => r.objectIDs));
+    logs.info('responses.taskIDs', responses.map((r) => r.taskID));
 
     const newSuccessCount = pastSuccessCount + records.length;
     const newErrorCount = pastErrorCount;

@@ -8,7 +8,6 @@ import {
 } from './mocks/firestore';
 import {
   mockedAddAlgoliaAgent,
-  mockedInitIndex,
   mockIndexer,
   mockIndexerResult,
   mockSearchModule,
@@ -25,8 +24,6 @@ globalThis.mockIndexer = mockIndexer;
 globalThis.mockIndexerResult = mockIndexerResult;
 
 globalThis.mockedAddAlgoliaAgent = mockedAddAlgoliaAgent;
-
-globalThis.mockedInitIndex = mockedInitIndex;
 
 globalThis.mockSearchModule = mockSearchModule;
 

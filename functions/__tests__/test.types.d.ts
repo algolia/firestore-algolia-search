@@ -14,7 +14,6 @@ declare global {
       mockSearchModule: () => jest.MockedFunction<any>;
       mockIndexer: any;
       mockedAddAlgoliaAgent: jest.MockedFunction<any>;
-      mockedInitIndex: jest.MockedFunction<any>;
       mockLogger: jest.MockedFunction<any>;
       mockFirestoreUpdate: jest.MockedFunction<any>;
       mockFirestoreTransaction: jest.MockedFunction<any>;

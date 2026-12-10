@@ -46,7 +46,7 @@ describe('extension', () => {
       expect(infoMock).toBeCalledWith(
         `Deleting existing Algolia index for document ${ afterSnapshot.id }`
       );
-      expect(mockedDeleteObject).toBeCalledWith(afterSnapshot.id);
+      expect(mockedDeleteObject).toBeCalledWith({ indexName: defaultEnvironment.ALGOLIA_INDEX_NAME, objectID: afterSnapshot.id });
     });
   });
 });
