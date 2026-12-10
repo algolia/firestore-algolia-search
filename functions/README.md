@@ -100,3 +100,12 @@ Follow [Migrate from an extension to a function kit](https://firebase.google.com
 npm test         # jest
 npm run compile  # tsc -> lib/
 ```
+
+## Uninstall
+
+```bash
+firebase functions:kits:uninstall --instance <kit-instance-id> --project <project-id>
+```
+
+> [!NOTE]
+> The uninstall command does not delete the ALGOLIA_API_KEY secret (kit-<instance-id>-ALGOLIA_API_KEY) nor the Algolia index.
