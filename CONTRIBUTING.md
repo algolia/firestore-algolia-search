@@ -140,8 +140,11 @@ This pushes both the release commit (e.g. `chore(release): 1.4.0`) and the versi
 
 ### Step 4 — Publish the function kit on npm
 
+Check what will be shipped, then publish **from the `functions/` directory**:
+
 ```bash
 cd functions
+npm pack --dry-run   # should list lib/, README.md, LICENSE and a package.json that declares firebase-functions
 npm publish
 ```
 
