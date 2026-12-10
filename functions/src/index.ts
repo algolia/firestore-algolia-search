@@ -75,12 +75,12 @@ const handleCreateDocument = async (
     const shouldForceSync = isEnabled(forceDataSync.value());
     if (shouldForceSync) {
       const updatedSnapshot = await snapshot.ref.get();
-      const data = await extract(updatedSnapshot, 0);
+      const data = await extract(updatedSnapshot, timestamp);
       logs.createIndex(updatedSnapshot.id, data);
       logs.info('force sync data: execute saveObject');
       await getIndex().saveObject(data);
     } else {
-      const data = await extract(snapshot, timestamp);
+      const data = await extract(snapshot, timestamp, true);
 
       logs.debug({
         ...data,
@@ -103,7 +103,7 @@ const handleUpdateDocument = async (
     const shouldForceSync = isEnabled(forceDataSync.value());
     if (shouldForceSync) {
       const updatedSnapshot = await after.ref.get();
-      const data = await extract(updatedSnapshot, 0);
+      const data = await extract(updatedSnapshot, timestamp);
       logs.updateIndex(updatedSnapshot.id, data);
       logs.info('force sync data: execute saveObject');
       await getIndex().saveObject(data);
@@ -117,14 +117,14 @@ const handleUpdateDocument = async (
         logs.debug('undefinedAttrs', undefinedAttrs);
         // if no attributes were removed, then use partial update of the record.
         if (undefinedAttrs.length === 0) {
-          const data = await extract(after, timestamp);
+          const data = await extract(after, timestamp, true);
           logs.updateIndex(after.id, data);
           logs.debug('execute partialUpdateObject');
           await getIndex().partialUpdateObject(data, { createIfNotExists: true });
         }
         // if an attribute was removed, then use save object of the record.
         else {
-          const data = await extract(after, 0);
+          const data = await extract(after, timestamp);
 
           // delete null value attributes before saving.
           undefinedAttrs.forEach(attr => delete data[attr]);
