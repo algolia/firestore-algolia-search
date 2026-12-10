@@ -4,9 +4,9 @@
 
 **Description**: Enable full text search of your Cloud Firestore data with Algolia.
 
-**Details**: Use this extension to index your Cloud Firestore data to [Algolia](https://www.algolia.com/doc/) and keep it synced.
+**Details**: Use this function kit to index your Cloud Firestore data to [Algolia](https://www.algolia.com/doc/) and keep it synced.
 
-You can then [configure your relevance](/doc/guides/getting-started/how-algolia-works/in-depth/implementation-process/#configuring-relevance) using the [Algolia dashboard](https://www.algolia.com/dashboard) or [API clients](/doc/api-client/getting-started/install/javascript/). From there, you can use Algolia's [front-end libraries](/doc/guides/building-search-ui/what-is-instantsearch/js/) to incorporate search components into your Firebase app's UI.
+You can then [configure your relevance](https://www.algolia.com/doc/guides/managing-results/refine-results/sorting/in-depth/relevant-sort) using the [Algolia dashboard](https://www.algolia.com/dashboard) or [API clients](https://www.algolia.com/doc/libraries/sdk). From there, you can use Algolia's [front-end libraries](https://www.algolia.com/doc/ui-libraries) to incorporate search components into your Firebase app's UI.
 
 ---
 
@@ -14,37 +14,40 @@ We welcome [bug reports and feature requests](https://github.com/algolia/firesto
 
 ### Firebase CLI
 
+Requires `firebase-tools` 15.32.0 or later.
+
 ```bash
-firebase ext:install algolia/firestore-algolia-search --project=<your-project-id>
+firebase functions:kits:install --package @algolia/firestore-search --project <your-project-id>
+firebase deploy --only functions:<kit-instance-id> --project <your-project-id>
 ```
 
-> Learn more about installing extensions in the Firebase Extensions documentation: [console](https://firebase.google.com/docs/extensions/install-extensions?platform=console), [CLI](https://firebase.google.com/docs/extensions/install-extensions?platform=cli)
+> Learn more about migrating from Extensions to function kits in the [migration guide](https://firebase.google.com/docs/extensions/users/migrate)
 
 ---
 
 #### Details
 
-Use this extension to index your Cloud Firestore data to Algolia and keep it synced.  The extension is applied and configured on a Firestore [collection](https://firebase.google.com/docs/firestore/data-model#collections) or [subcollection](https://firebase.google.com/docs/firestore/data-model#subcollections).
+Use this function kit to index your Cloud Firestore data to Algolia and keep it synced.  The function kit is applied and configured on a Firestore [collection](https://firebase.google.com/docs/firestore/data-model#collections) or [subcollection](https://firebase.google.com/docs/firestore/data-model#subcollections).
 
-This extension listens for changes on the specified collection. If you add a [document](https://firebase.google.com/docs/firestore/data-model#documents), the extension indexes it as a [record in Algolia](https://www.algolia.com/doc/faq/basics/what-is-a-record/). The extension only indexes the fields defined in the extension configuration and uses the [document Id](https://firebase.google.com/docs/firestore/manage-data/add-data#add_a_document) as the Algolia [object Id](https://www.algolia.com/doc/guides/sending-and-managing-data/send-and-update-your-data/#using-unique-object-identifiers).
+This function kit listens for changes on the specified collection. If you add a [document](https://firebase.google.com/docs/firestore/data-model#documents), the function kit indexes it as a [record in Algolia](https://support.algolia.com/hc/en-us/articles/4406981906833-What-is-a-record). The function kit only indexes the fields defined in the function kit configuration and uses the [document Id](https://firebase.google.com/docs/firestore/manage-data/add-data#add_a_document) as the Algolia [object Id](https://www.algolia.com/doc/guides/sending-and-managing-data/prepare-your-data/in-depth/what-is-in-a-record#unique-record-identifiers).
 
-Anytime you update a document, the extension propagates the update to the corresponding Algolia record. If you delete a document, the extension removes the corresponding Algolia record.
+Anytime you update a document, the function kit propagates the update to the corresponding Algolia record. If you delete a document, the function kit removes the corresponding Algolia record.
 
 #### Additional setup
 
-Before installing this extension, make sure that you've set up:
+Before installing this function kit, make sure that you've set up:
 - [Cloud Firestore database](https://firebase.google.com/docs/firestore/quickstart) in your Firebase project.
 - [Algolia](https://www.algolia.com/) account.
 
 
 #### Billing
 
-This extension uses the following Firebase services which may have associated charges:
+This function kit uses the following Firebase services which may have associated charges:
 
 - Cloud Firestore
 - Cloud Functions
 
-This extension also uses the following third-party services:
+This function kit also uses the following third-party services:
 
 - Algolia ([pricing information](https://www.algolia.com/pricing))
 
@@ -52,20 +55,25 @@ You are responsible for any costs associated with your use of these services.
 
 #### Note from Firebase
 
-To install this extension, your Firebase project must be on the Blaze (pay-as-you-go) plan. You will only be charged for the resources you use. Most Firebase services offer a free tier for low-volume use. [Learn more about Firebase billing.](https://firebase.google.com/pricing)
+To install this function kit, your Firebase project must be on the Blaze (pay-as-you-go) plan. You will only be charged for the resources you use. Most Firebase services offer a free tier for low-volume use. [Learn more about Firebase billing.](https://firebase.google.com/pricing)
 
-You will be billed a small amount (typically less than $0.10) when you install or reconfigure this extension. See Cloud Functions under [Firebase Pricing](https://firebase.google.com/pricing) for a detailed explanation.
+You will be billed a small amount (typically less than $0.10) when you install or reconfigure this function kit. See Cloud Functions under [Firebase Pricing](https://firebase.google.com/pricing) for a detailed explanation.
 
 #### Configuration Parameters
 
-Cloud Functions Location: Where do you want to deploy the functions created for this extension?
+Cloud Functions Location: Where do you want to deploy the functions created for this function kit?
   You usually want a location close to your database.
   For help selecting a location, refer to the
   [location selection guide](https://firebase.google.com/docs/functions/locations).
+  > [!NOTE]
+  > The CLI also asks for `FUNCTION_DEFAULT_REGION`. This prompt comes from the generated kit template and has no default.
+  > The functions in this kit use the `LOCATION` parameter instead, so you can enter the same region you use for `LOCATION`
+  > (for example `us-central1`).
+
 - Database Id: Enter the database id that contains the collection(s) that you want to monitor?
   Firebase supports [multiple databases](https://cloud.google.com/blog/products/databases/manage-multiple-firestore-databases-in-a-project) in a project.  In order to use a non default database, enter the database Id.
 
-- Collection Path: What is the path to the Cloud Firestore collection where the extension should monitor for changes?
+- Collection Path: What is the path to the Cloud Firestore collection where the function kit should monitor for changes?
   For subcollection, the syntax is `parent_collection/{parentId}/target_collection`. (please note, there is not depublication process on subcollections).
 
 - Fields: What document fields should be indexed to provide the best search experience? For more information on which fields to index to Algolia, see the [Algolia documentation on records](https://www.algolia.com/doc/guides/sending-and-managing-data/prepare-your-data/#algolia-records).
@@ -79,17 +87,17 @@ Cloud Functions Location: Where do you want to deploy the functions created for 
 - Algolia Application ID: What is the Algolia Application Id?
   This is the Algolia application you want to index your data to.
   You can find your credentials including application ID on your Algolia dashboard,
-  under the [API keys tab](https://www.algolia.com/api-keys).
+  under the [API keys tab](https://dashboard.algolia.com/account/api-keys).
 
 - Algolia API Key: What is your Algolia API key?
-  We recommend [creating a new API key](https://www.algolia.com/doc/guides/security/api-keys/#creating-and-managing-api-keys)
-  with "addObject", "deleteObject", "listIndexes", "deleteIndex", "editSettings", and "settings" permissions.
+  We recommend [creating a new API key](https://www.algolia.com/doc/guides/security/api-keys#create-and-manage-your-api-keys)
+  with "addObject" and "deleteObject" permissions.
   **Do not use the Admin API key**.
 
 - Algolia Index Name: What is the Algolia index name?
-  This is the name of the [Algolia index](https://www.algolia.com/doc/faq/basics/what-is-an-index/)
+  This is the name of the [Algolia index](https://support.algolia.com/hc/en-us/articles/4406981910289-What-is-an-index)
   where the records will be persisted.
-  Refer to [naming your index](https://www.algolia.com/doc/guides/sending-and-managing-data/send-and-update-your-data/#naming-your-index) for more information.
+  Refer to [name your indices](https://www.algolia.com/doc/guides/sending-and-managing-data/manage-indices-and-apps/manage-indices#name-your-indices) for more information.
 
 - Alternative Object Id: Are you looking to use another Firestore document property or document path as the Algolia ObjectID?
   Specify an alternative Firestore document property to use for the Algolia record Id.  Use `(path)` if the document path is desired as the Algolia ObjectID.  The default is the Firestore document Id.
@@ -97,7 +105,7 @@ Cloud Functions Location: Where do you want to deploy the functions created for 
 
 - Transform Function Name (experimental): What is the Firebase Cloud Function Name?
   This is the name of the Firestore Cloud Function for transforming the data before transmitting to Algolia for indexing.
-  This function should be deployed to the same Firebase Project and Location as the Firestore/Algolia extension.
+  This function should be deployed to the same Firebase Project and Location as the Firestore/Algolia function kit.
   Refer to [Call functions for your app](https://firebase.google.com/docs/functions/callable).
   Below is an example of a Transform function used for my testing:
   ```javascript
@@ -117,6 +125,10 @@ Cloud Functions Location: Where do you want to deploy the functions created for 
   ```
   **Note**: The Transform Firebase Function should be set up to unauthenticated users at this time.
 
+- Do Full Indexing (`DO_FULL_INDEXING`): Should existing documents in the Firestore collection be indexed?
+  When set to `true`, a full indexing run is triggered automatically after the first deploy and after every redeploy. The default is `false`.
+
 #### Cloud Functions
 
 - **executeIndexOperation:** Firestore document-triggered function that creates, updates, or deletes data in Algolia.
+- **executeFullIndexOperation:** Cloud Task-triggered function that indexes all existing documents in the collection, in batches of 250. This function is triggered automatically after the first deploy and after every redeploy if you set `DO_FULL_INDEXING` to `true` (default `false`).

@@ -113,3 +113,4 @@ test-params.env
 
 .firebaserc
 extensions
+function-kits/

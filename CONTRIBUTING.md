@@ -86,12 +86,13 @@ Below is the full end-to-end process for releasing a new version of the extensio
 
 ### Step 1 — Test the extension on a Firebase project
 
-Install the extension against a real Firebase project to verify everything works:
+Install/update the extension against a real Firebase project to verify everything works:
 
 ```bash
 firebase deploy --only functions --project=algolia-b2ebc
 ```
 
+This creates or updates the 2 functions: `executeIndexOperation` and `executeFullIndexOperation` (visible at https://console.firebase.google.com/u/0/project/algolia-b2ebc/functions).
 Once deployed, verify the extension works by adding/updating/deleting documents in the configured collection and checking your Algolia index.
 
 ### Step 2 — Bump the version
