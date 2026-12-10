@@ -164,7 +164,8 @@ describe('extension', () => {
         'meta': {
           'releaseDate': testReleaseDate.getTime()
         },
-        'rating': 0
+        'rating': 0,
+        'lastmodified': expect.any(Number)
       };
       expect(infoMock).toBeCalledWith(
         `Updating existing Algolia index for document ${ afterSnapshot.id }`,
@@ -206,7 +207,8 @@ describe('extension', () => {
         ],
         'meta': {
           'releaseDate': testReleaseDate.getTime()
-        }
+        },
+        'lastmodified': expect.any(Number)
       };
       // removing this attribute in the expected payload.
       delete payload.popular;

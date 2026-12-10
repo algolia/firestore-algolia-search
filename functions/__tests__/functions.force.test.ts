@@ -54,7 +54,8 @@ describe('extension', () => {
         ],
         'meta': {
           'releaseDate': testReleaseDate.getTime()
-        }
+        },
+        'lastmodified': expect.any(Number)
       };
       expect(infoMock).toBeCalledWith(
         `Creating new Algolia index for document ${ afterSnapshot.id }`,
@@ -96,7 +97,8 @@ describe('extension', () => {
         ],
         'meta': {
           'releaseDate': testReleaseDate.getTime()
-        }
+        },
+        'lastmodified': expect.any(Number)
       };
       expect(infoMock).toBeCalledWith(
         `Updating existing Algolia index for document ${ afterSnapshot.id }`,
