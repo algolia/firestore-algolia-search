@@ -54,14 +54,15 @@ describe('extension', () => {
         ],
         'meta': {
           'releaseDate': testReleaseDate.getTime()
-        }
+        },
+        'lastmodified': expect.any(Number)
       };
       expect(infoMock).toBeCalledWith(
         `Creating new Algolia index for document ${ afterSnapshot.id }`,
         payload
       );
       expect(mockSnapshotGet).toBeCalledTimes(1);
-      expect(mockedSaveObject).toBeCalledWith(payload);
+      expect(mockedSaveObject).toBeCalledWith({ indexName: defaultEnvironment.ALGOLIA_INDEX_NAME, body: payload });
     });
 
     test('functions runs with an update with force data sync.', async () => {
@@ -96,14 +97,15 @@ describe('extension', () => {
         ],
         'meta': {
           'releaseDate': testReleaseDate.getTime()
-        }
+        },
+        'lastmodified': expect.any(Number)
       };
       expect(infoMock).toBeCalledWith(
         `Updating existing Algolia index for document ${ afterSnapshot.id }`,
         payload
       );
       expect(mockSnapshotGet).toBeCalledTimes(1);
-      expect(mockedSaveObject).toBeCalledWith(payload);
+      expect(mockedSaveObject).toBeCalledWith({ indexName: defaultEnvironment.ALGOLIA_INDEX_NAME, body: payload });
     });
   });
 });

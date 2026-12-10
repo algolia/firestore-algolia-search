@@ -66,7 +66,12 @@ describe('extension', () => {
         `Updating existing Algolia index for document ${ afterSnapshot.id }`,
         payload
       );
-      expect(mockedPartialUpdateObject).toBeCalledWith(payload, { createIfNotExists: true });
+      expect(mockedPartialUpdateObject).toBeCalledWith({
+        indexName: defaultEnvironment.ALGOLIA_INDEX_NAME,
+        objectID: payload.objectID,
+        attributesToUpdate: payload,
+        createIfNotExists: true,
+      });
     });
 
     test('functions runs with an update with falsy values', async () => {
@@ -113,7 +118,12 @@ describe('extension', () => {
         `Updating existing Algolia index for document ${ afterSnapshot.id }`,
         payload
       );
-      expect(mockedPartialUpdateObject).toBeCalledWith(payload, { createIfNotExists: true });
+      expect(mockedPartialUpdateObject).toBeCalledWith({
+        indexName: defaultEnvironment.ALGOLIA_INDEX_NAME,
+        objectID: payload.objectID,
+        attributesToUpdate: payload,
+        createIfNotExists: true,
+      });
     });
 
     test('functions runs with an update with removed value', async () => {
@@ -154,7 +164,8 @@ describe('extension', () => {
         'meta': {
           'releaseDate': testReleaseDate.getTime()
         },
-        'rating': 0
+        'rating': 0,
+        'lastmodified': expect.any(Number)
       };
       expect(infoMock).toBeCalledWith(
         `Updating existing Algolia index for document ${ afterSnapshot.id }`,
@@ -196,7 +207,8 @@ describe('extension', () => {
         ],
         'meta': {
           'releaseDate': testReleaseDate.getTime()
-        }
+        },
+        'lastmodified': expect.any(Number)
       };
       // removing this attribute in the expected payload.
       delete payload.popular;

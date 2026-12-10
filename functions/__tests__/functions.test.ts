@@ -16,10 +16,9 @@ describe('extension', () => {
   });
 
   describe('extension.executeIndexOperation', () => {
-    test('algolia search client, user agent, and index are initialized lazily', () => {
+    test('algolia search client and user agent are initialized lazily', () => {
       expect(mockedAlgoliaSearch).not.toHaveBeenCalled();
-      jest.requireActual('../src').getIndex();
-      expect(mockedAlgoliaSearch).toHaveBeenCalled();
+      jest.requireActual('../src').getClient();
       expect(mockedAlgoliaSearch).toHaveBeenCalled();
       expect(mockedAlgoliaSearch).toHaveBeenCalledWith(
         defaultEnvironment.ALGOLIA_APP_ID,
@@ -29,10 +28,6 @@ describe('extension', () => {
       expect(globalThis.mockedAddAlgoliaAgent).toHaveBeenCalledWith(
         'firestore_integration',
         version
-      );
-      expect(globalThis.mockedInitIndex).toHaveBeenCalled();
-      expect(globalThis.mockedInitIndex).toHaveBeenCalledWith(
-        defaultEnvironment.ALGOLIA_INDEX_NAME
       );
     });
   });
