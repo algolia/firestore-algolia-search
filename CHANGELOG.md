@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.0.0](https://github.com/algolia/firestore-algolia-search/compare/v1.2.11...v2.0.0) (2026-12-10)
+
+
+### Features
+
+* migrate to cloud functions ([#259](https://github.com/algolia/firestore-algolia-search/issues/259)) ([58b6047](https://github.com/algolia/firestore-algolia-search/commit/58b6047833c21dcd395b67e93fa1c388fd36fff7))
+* upgrade algoliasearch to v5 ([#261](https://github.com/algolia/firestore-algolia-search/issues/261)) ([5a4eb21](https://github.com/algolia/firestore-algolia-search/commit/5a4eb21e07daeb753f2c7e7714528b0e027ff527))
+
+
+### Bug Fixes
+
+* send lastmodified as a plain value when using saveObject ([#260](https://github.com/algolia/firestore-algolia-search/issues/260)) ([82ca192](https://github.com/algolia/firestore-algolia-search/commit/82ca192ac2e8f560197dcce7852d3b10221e6dd3))
+
 ### [1.3.0](https://github.com/algolia/firestore-algolia-search/compare/v1.2.11...v1.3.0) (2026-06-22)
 
 ### Features
